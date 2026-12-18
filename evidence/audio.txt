@@ -1,0 +1,17 @@
+Synthetic English test audio delivered through the Chromium audio input.
+A private demo account received these responses.
+
+Wed 16 Dec, 09:00 AM. Who should I book it for?
+Wed 16 Dec, 09:00 AM. sarah jones. Say yes to confirm, or restart.
+Your appointment is confirmed.
+
+Eight separate synthetic utterances and offline recognizer output
+
+Earliest. earliest
+Tomorrow at ten A M. tomorrow at ten am
+First available. first available
+My name is Sarah Jones. my name is sarah jones
+Yes. yes
+Nine A M. nine am
+Book a meeting tomorrow at ten. book a meeting tomorrow at ten
+Next available. next available

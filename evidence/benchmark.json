@@ -1,0 +1,9 @@
+{
+  "app": "Relay",
+  "scenarios": 80,
+  "concurrency": 6,
+  "total_s": 0.28,
+  "median_ms": 20.46,
+  "p95_ms": 29.14,
+  "max_ms": 35.28
+}

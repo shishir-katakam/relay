@@ -1,0 +1,11 @@
+Browser workflows and automated accessibility scans on the initial demo view.
+Empty brackets indicate zero findings in the automated scan.
+
+Relay chromium 1440 axe []
+Relay chromium 1440 PASS
+Relay chromium 390 axe []
+Relay chromium 390 PASS
+Relay firefox 1440 axe []
+Relay firefox 1440 PASS
+Relay firefox 390 axe []
+Relay firefox 390 PASS

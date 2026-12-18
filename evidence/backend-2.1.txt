@@ -1,0 +1,36 @@
+test_abuse_throttle (test_app.Common.test_abuse_throttle) ... ok
+test_backup_restore (test_app.Common.test_backup_restore) ... ok
+test_disabling_demo_revokes_guest_access (test_app.Common.test_disabling_demo_revokes_guest_access) ... ok
+test_guest_delete (test_app.Common.test_guest_delete) ... ok
+test_invalid_payload (test_app.Common.test_invalid_payload) ... ok
+test_login_and_logout (test_app.Common.test_login_and_logout) ... ok
+test_metrics (test_app.Common.test_metrics) ... ok
+test_origin (test_app.Common.test_origin) ... ok
+test_password_change_revokes_all_sessions (test_app.Common.test_password_change_revokes_all_sessions) ... ok
+test_password_not_logged_in_validation (test_app.Common.test_password_not_logged_in_validation) ... ok
+test_private_cache_and_asset_revalidation (test_app.Common.test_private_cache_and_asset_revalidation) ... ok
+test_readiness (test_app.Common.test_readiness) ... ok
+test_session_expiry (test_app.Common.test_session_expiry) ... ok
+test_successful_auth_clears_account_strikes (test_app.Common.test_successful_auth_clears_account_strikes) ... ok
+test_ambiguous_times_never_substitute (test_app.Domain.test_ambiguous_times_never_substitute) ... ok
+test_calendar_window_tracks_local_days_across_offset_changes (test_app.Domain.test_calendar_window_tracks_local_days_across_offset_changes) ... ok
+test_client_identity_rejects_coerced_input (test_app.Domain.test_client_identity_rejects_coerced_input) ... ok
+test_clock_correction_cannot_roll_over_to_another_date (test_app.Domain.test_clock_correction_cannot_roll_over_to_another_date) ... ok
+test_conflicting_slot_is_not_substituted (test_app.Domain.test_conflicting_slot_is_not_substituted) ... ok
+test_corrections_require_another_confirmation (test_app.Domain.test_corrections_require_another_confirmation) ... ok
+test_first_available_and_restart (test_app.Domain.test_first_available_and_restart) ... ok
+test_foreign_cancel (test_app.Domain.test_foreign_cancel) ... ok
+test_localized (test_app.Domain.test_localized) ... ok
+test_phone (test_app.Domain.test_phone) ... ok
+test_revisions (test_app.Domain.test_revisions) ... ok
+test_silence_stream (test_app.Domain.test_silence_stream) ... ok
+test_stale_time_list_must_refresh (test_app.Domain.test_stale_time_list_must_refresh) ... ok
+test_validation (test_app.Domain.test_validation) ... ok
+test_voice_day_and_language (test_app.Domain.test_voice_day_and_language) ... ok
+test_voice_state (test_app.Domain.test_voice_state) ... ok
+test_write_race (test_app.Domain.test_write_race) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 6.767s
+
+OK

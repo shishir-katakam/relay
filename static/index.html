@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Relay · Voice desk</title>
+    <link rel="icon" href="/static/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/common.css" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/common.js" defer></script>
+    <script src="/static/mic_check.js" defer></script>
+    <script src="/static/client.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="between bar">
+        <div class="brand">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="12" fill="#6746ef" />
+            <path
+              d="M8 16v5m5-10v14m5-18v22m5-16v10m5-8v5"
+              stroke="#fff"
+              stroke-width="3.2"
+              stroke-linecap="round"
+            />
+          </svg>
+          Relay
+        </div>
+        <nav class="row">
+          <button id="desk" class="active">
+            <svg aria-hidden="true" class="icon"><use href="/static/icons.svg#audio-lines" /></svg>
+            Voice desk
+          </button>
+          <button id="agenda">
+            <svg aria-hidden="true" class="icon">
+              <use href="/static/icons.svg#calendar-days" />
+            </svg>
+            Schedule
+          </button>
+        </nav>
+        <div class="row">
+          <button title="Voice settings" aria-label="Voice settings" class="iconbtn" id="prefs">
+            <svg aria-hidden="true" class="icon"><use href="/static/icons.svg#settings-2" /></svg>
+          </button>
+          <button id="account" title="Workspace"></button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="between title">
+        <div>
+          <p id="date"></p>
+          <h1 id="headline">Voice desk</h1>
+        </div>
+        <button class="outline" id="refresh" aria-label="Refresh desk">
+          <svg aria-hidden="true" class="icon"><use href="/static/icons.svg#refresh-cw" /></svg>
+          <span class="desktop">Refresh desk</span>
+        </button>
+      </div>
+      <div class="layout" id="workspace">
+        <section class="stage enter" aria-label="Receptionist">
+          <canvas id="orb" aria-hidden="true"></canvas>
+          <div class="between tools">
+            <div class="status" id="state">Ready</div>
+            <div class="row">
+              <button id="transcript" title="Transcript">
+                <svg aria-hidden="true" class="icon">
+                  <use href="/static/icons.svg#text-align-start" />
+                </svg>
+                <span class="desktop">Transcript</span>
+              </button>
+              <button
+                class="iconbtn"
+                id="speaker"
+                title="Toggle spoken replies"
+                aria-label="Toggle spoken replies"
+              >
+                <svg aria-hidden="true" class="icon"><use href="/static/icons.svg#volume-2" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="speech">
+            <small id="agent">RELAY</small>
+            <h2 id="reply" aria-live="polite">When would you like to meet?</h2>
+            <div id="example">Try “Tomorrow at 10 AM” or choose a time.</div>
+          </div>
+          <div class="controls">
+            <div class="row actionbar">
+              <button class="round" id="reset" aria-label="Start over" title="Start over">
+                <svg aria-hidden="true" class="icon">
+                  <use href="/static/icons.svg#rotate-ccw" />
+                </svg>
+              </button>
+              <button id="mic" title="Start listening" aria-label="Start listening">
+                <svg aria-hidden="true" class="icon"><use href="/static/icons.svg#mic" /></svg>
+              </button>
+              <button class="round" id="keyboard" aria-label="Type a reply" title="Type a reply">
+                <svg aria-hidden="true" class="icon"><use href="/static/icons.svg#keyboard" /></svg>
+              </button>
+            </div>
+            <div id="miclabel">Tap to speak</div>
+            <form id="composer" class="row" hidden>
+              <input id="answer" placeholder="Type your reply" maxlength="240" aria-label="Reply" />
+              <button class="primary iconbtn" aria-label="Send">
+                <svg aria-hidden="true" class="icon"><use href="/static/icons.svg#arrow-up" /></svg>
+              </button>
+            </form>
+          </div>
+        </section>
+        <aside class="stack enter">
+          <section class="card">
+            <div class="between">
+              <h2 id="month">Availability</h2>
+              <div class="row arrows">
+                <button id="back" class="iconbtn" aria-label="Previous week">
+                  <svg aria-hidden="true" class="icon">
+                    <use href="/static/icons.svg#chevron-left" />
+                  </svg>
+                </button>
+                <button id="forward" class="iconbtn" aria-label="Next week">
+                  <svg aria-hidden="true" class="icon">
+                    <use href="/static/icons.svg#chevron-right" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div id="days"></div>
+            <div class="between sub">
+              <h3>Available times</h3>
+              <small class="row">
+                <svg aria-hidden="true" class="icon"><use href="/static/icons.svg#clock-3" /></svg>
+                30 min
+              </small>
+            </div>
+            <div id="times"></div>
+            <div class="row zone">
+              <svg aria-hidden="true" class="icon"><use href="/static/icons.svg#globe" /></svg>
+              <span id="zone"></span>
+            </div>
+          </section>
+          <section class="card grow">
+            <div class="between">
+              <h2>Up next</h2>
+              <button class="link" id="all">
+                View all
+                <svg aria-hidden="true" class="icon">
+                  <use href="/static/icons.svg#arrow-up-right" />
+                </svg>
+              </button>
+            </div>
+            <div id="next"></div>
+          </section>
+        </aside>
+      </div>
+      <section class="card enter" id="calendar" hidden>
+        <div class="between wrap">
+          <input id="search" placeholder="Search appointments" aria-label="Search appointments" />
+          <button id="create" class="primary">
+            <svg aria-hidden="true" class="icon"><use href="/static/icons.svg#plus" /></svg>
+            New booking
+          </button>
+        </div>
+        <div id="schedule"></div>
+      </section>
+    </main>
+
+    <dialog id="dialog" aria-labelledby="modaltitle">
+      <div class="between" id="modalhead">
+        <h2 id="modaltitle"></h2>
+        <button id="close" aria-label="Close" class="iconbtn">
+          <svg aria-hidden="true" class="icon"><use href="/static/icons.svg#x" /></svg>
+        </button>
+      </div>
+      <div id="content" class="stack"></div>
+      <p id="issue" role="alert"></p>
+    </dialog>
+    <div role="status" id="notice"></div>
+  </body>
+</html>

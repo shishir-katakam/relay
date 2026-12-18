@@ -1,0 +1,72 @@
+{
+  "method": "Median of three run medians per version. Reversed order in round two. One warmup per disposable server. Timed loopback HTTP including JSON decoding. Excludes process startup, seeding and browser.",
+  "python": "3.12.16",
+  "scenario_sha256": "3386be3f82b85580bf6db522da637452bf633fa7536407293d82eb41713d56e9",
+  "baseline_zip_sha256": "79b2ea5ac6c039bfe8cd1c550845a05bd9c7fa37a681a00d1d1e7086892f5e4c",
+  "median_v20_ms": 3.82,
+  "median_v21_ms": 3.52,
+  "baseline_runs": [
+    {
+      "app": "Relay",
+      "workload": "60 extra appointments, find next available by text",
+      "scenarios": 120,
+      "concurrency": 1,
+      "total_s": 0.62,
+      "median_ms": 3.7,
+      "p95_ms": 9.23,
+      "max_ms": 81.94
+    },
+    {
+      "app": "Relay",
+      "workload": "60 extra appointments, find next available by text",
+      "scenarios": 120,
+      "concurrency": 1,
+      "total_s": 0.5,
+      "median_ms": 3.82,
+      "p95_ms": 5.93,
+      "max_ms": 9.6
+    },
+    {
+      "app": "Relay",
+      "workload": "60 extra appointments, find next available by text",
+      "scenarios": 120,
+      "concurrency": 1,
+      "total_s": 0.54,
+      "median_ms": 3.89,
+      "p95_ms": 7.93,
+      "max_ms": 15.27
+    }
+  ],
+  "release_runs": [
+    {
+      "app": "Relay",
+      "workload": "60 extra appointments, find next available by text",
+      "scenarios": 120,
+      "concurrency": 1,
+      "total_s": 0.49,
+      "median_ms": 3.52,
+      "p95_ms": 6.47,
+      "max_ms": 10.77
+    },
+    {
+      "app": "Relay",
+      "workload": "60 extra appointments, find next available by text",
+      "scenarios": 120,
+      "concurrency": 1,
+      "total_s": 0.47,
+      "median_ms": 3.35,
+      "p95_ms": 6.85,
+      "max_ms": 10.06
+    },
+    {
+      "app": "Relay",
+      "workload": "60 extra appointments, find next available by text",
+      "scenarios": 120,
+      "concurrency": 1,
+      "total_s": 0.66,
+      "median_ms": 4.35,
+      "p95_ms": 9.17,
+      "max_ms": 43.24
+    }
+  ]
+}
