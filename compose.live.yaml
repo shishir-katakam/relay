@@ -1,0 +1,6 @@
+services:
+  app:
+    environment:
+      ALLOW_DEMO: "0"
+      SECURE_COOKIE: "1"
+      PUBLIC_ORIGIN: "https://${RELAY_DOMAIN:?Set RELAY_DOMAIN to the DNS hostname without a scheme or path}"

@@ -1,0 +1,10 @@
+{$RELAY_DOMAIN} {
+    encode gzip
+    header Strict-Transport-Security "max-age=86400"
+    request_body {
+        max_size 1800000
+    }
+    @private path /metrics
+    respond @private 403
+    reverse_proxy 127.0.0.1:8101
+}

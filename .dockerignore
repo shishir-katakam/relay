@@ -1,0 +1,10 @@
+**
+!*.py
+!name.txt
+!requirements.lock
+!static/
+!static/**
+!models/
+!models/**
+!licenses/
+!licenses/**

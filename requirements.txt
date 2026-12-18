@@ -1,0 +1,9 @@
+fastapi==0.141.1
+uvicorn==0.52.1
+argon2-cffi==25.1.0
+httpx==0.28.1
+vosk==0.3.45
+twilio==9.14.0
+websockets==16.0
+python-multipart==0.0.32
+httpx2==2.18.1

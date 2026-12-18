@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports: ["127.0.0.1:8101:8000"]
+    environment:
+      - SECURE_COOKIE=${SECURE_COOKIE:-1}
+      - ALLOW_DEMO=${ALLOW_DEMO:-0}
+      - PUBLIC_ORIGIN
+      - METRICS_KEY
+      - TZ_NAME
+      - PHONE_OWNER
+      - TWILIO_ACCOUNT_SID
+      - TWILIO_AUTH_TOKEN
+      - TWILIO_URL
+    volumes: ["state:/data"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:size=96m,mode=1777"]
+    mem_limit: 1536m
+    pids_limit: 180
+volumes:
+  state:
