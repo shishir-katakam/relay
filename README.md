@@ -2,7 +2,9 @@
 
 Pick a time by voice, type or calendar. Confirm an appointment, move it without losing the original slot, cancel it, or save an iCalendar file. Each operator has an independent schedule.
 
-**Release 2.2** · Independent, single-host application
+**Interface update 2.3** · Independent, single-host application
+
+The voice desk now pairs a layered horizon with an audio-responsive waveform. The landscape is cached on resize. When the desk is hidden, its animation stops. You can still book entirely by typing or selecting a time. Motion follows your device’s reduced-motion setting.
 
 ## Quick start
 
@@ -70,6 +72,7 @@ python scale_check.py
 python -m pip install playwright==1.62.0
 python -m playwright install chromium firefox
 python browser_check.py
+python layout_check.py
 ```
 
 Set AXE to a local axe.min.js path before running the browser check to include automated accessibility scans. Browser checks exercise the main flow at desktop and mobile widths, check layout overflow at nine widths between 320 and 1440 CSS pixels, and use reduced motion on mobile.

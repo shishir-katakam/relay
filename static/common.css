@@ -378,3 +378,29 @@ dialog::backdrop {
   overflow: hidden;
   clip-path: inset(50%);
 }
+
+/* Motion is local to an action. There is no pause before the app accepts input. */
+:root { --ease: cubic-bezier(.19,.82,.24,1); --frost: saturate(136%) blur(23px); }
+button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button:focus-visible, [tabindex]:focus-visible, .outline:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 3px;
+}
+button, .card, .panel { -webkit-font-smoothing: antialiased; }
+button:not(:disabled):active { scale: .965; }
+button { transition: background-color .2s var(--ease),border-color .2s,box-shadow .24s var(--ease),color .2s,scale .18s var(--ease); }
+dialog { border-radius: 26px; box-shadow: 0 34px 95px #04122742,0 3px 9px #06122718; }
+dialog::backdrop { background: #040d2066; backdrop-filter: blur(9px); }
+input,textarea,select { transition: box-shadow .18s ease,border-color .2s; }
+@keyframes arrive { from { opacity:0; transform: translateY(9px) scale(.988); } to { opacity:1; transform:none; } }
+@keyframes surface { from { opacity:0; transform: translateY(18px) scale(.97); } }
+@media (prefers-reduced-motion:no-preference) {
+  dialog[open] { animation:surface .32s var(--ease) both; }
+  .enter { animation:arrive .46s var(--ease) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled):active { scale: none; }
+}
+@media (pointer:coarse) {
+  button:not(.node):not(.assist) { min-height: 42px; }
+  button.iconbtn { min-width: 40px; }
+}

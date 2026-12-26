@@ -556,27 +556,50 @@ function orb() {
       s5: Math.sin(5 * u),
     };
   });
+  // Cache the mountain silhouettes instead of generating terrain at microphone rate.
+  const landscape = document.createElement("canvas");
+  function horizon(scale) {
+    landscape.width = cv.width;
+    landscape.height = cv.height;
+    const ctx = landscape.getContext("2d");
+    ctx.scale(scale, scale);
+    const sky = ctx.createRadialGradient(w * .35,h*.46,0,w*.35,h*.46,w*.59);
+    sky.addColorStop(0, "#ffebd6cc"); sky.addColorStop(1, "#ffd5ab00");
+    ctx.fillStyle=sky; ctx.fillRect(0,0,w,h);
+    ["#aac4d4", "#739bb9", "#49759c", "#294d72", "#112e4e"].forEach((color,j)=>{
+      ctx.beginPath(); ctx.moveTo(0,h);
+      for (let x = 0; x <= w + 1; x++) {
+        const z = x / w, u = j * 34.583 + z;
+        let y = .41 + j*.038 + .038*Math.sin(u*5.1) + .014*Math.cos(u*13.1);
+        for(let k=1;k<7;k++) y+=.012*Math.sin(u*17*2**k)/2**k;
+        ctx.lineTo(x,h*y);
+      }
+      ctx.lineTo(w,h);ctx.closePath();ctx.fillStyle=color;ctx.fill();
+    });
+  }
   function draw(now) {
     if (document.hidden || $("workspace").hidden) return;
-    if (now - last < 33 && !motion.matches) return;
+    if (now - last < 1000 / 64 && !motion.matches) return;
     if (!motion.matches) t += Math.min(now - last, 50) * 0.00052;
     last = now;
     const scale = Math.min(2, devicePixelRatio);
-    if (w !== cv.clientWidth || h !== cv.clientHeight) {
+    if (w !== cv.clientWidth || h !== cv.clientHeight || cv.width !== Math.floor(cv.clientWidth * scale)) {
       w = cv.clientWidth;
       h = cv.clientHeight;
       cv.width = w * scale;
       cv.height = h * scale;
       c.setTransform(scale, 0, 0, scale, 0, 0);
+      horizon(scale);
     }
     c.clearRect(0, 0, w, h);
+    c.drawImage(landscape, 0, 0, w, h);
     amp +=
       (Math.min(1, active ? 0.16 + energy * 6 : speaking ? 0.38 + 0.24 * Math.cos(t * 16) : 0) -
         amp) *
       0.2;
     const room = document.querySelector(".speech").offsetTop - 60,
       y = 60 + room / 2,
-      r = Math.min(w * 0.276, room * 0.402) * (1 + 0.06 * amp);
+      r = Math.max(1, Math.min(w * 0.276, room * 0.396)) * (1 + 0.06 * amp);
     c.save();
     c.translate(w / 2, y);
     c.globalCompositeOperation = "lighter";
@@ -585,7 +608,7 @@ function orb() {
       c.fillRect((a - 0.5) * w, (b - 0.5) * h * 0.64, 1 + k * 0.15, 1 + k * 0.15);
     }
     const gradient = c.createLinearGradient(-r, -r, r, r);
-    ["#90aaff", "#69eaff", "#c8b4ff", "#fa7cff", "#a284ff"].forEach((s, i) =>
+    ["#a1dcff", "#63e0ff", "#c8ddff", "#ffe3c5", "#a2fcff"].forEach((s, i) =>
       gradient.addColorStop(i / 4, s),
     );
     c.strokeStyle = gradient;
@@ -603,17 +626,23 @@ function orb() {
       c.stroke();
     }
     const halo = c.createRadialGradient(0, 0, r * 0.3, 0, 0, r * 1.38);
-    halo.addColorStop(0, "#7421db46");
-    halo.addColorStop(0.66, "#5351ed60");
-    halo.addColorStop(1, "#401bb800");
+    halo.addColorStop(0, "#4398ff1c");
+    halo.addColorStop(0.66, "#22adff28");
+    halo.addColorStop(1, "#0047ac00");
     c.globalAlpha = 1;
     c.fillStyle = halo;
     c.fillRect(-2 * r, -2 * r, 4 * r, 4 * r);
+    c.globalCompositeOperation = "source-over";
+    const water=c.createRadialGradient(-r*.25,-r*.45,r*.1,0,0,r*.93);
+    water.addColorStop(0,"#1781d5cc"); water.addColorStop(.7,"#0954b9e6"); water.addColorStop(1,"#328df900");
+    c.fillStyle=water;
+    c.beginPath(); c.arc(0,0,r*.93,0,Math.PI*2); c.fill();
+    c.globalCompositeOperation = "lighter";
     c.rotate(-0.45 + 0.17 * Math.cos(t));
-    for (let j = 0; j <= 112; j++) {
-      const f = j / 112,
+    for (let j = 0; j <= 68; j++) {
+      const f = j / 68,
         a = f * Math.PI * 2;
-      c.globalAlpha = 0.105 + 0.09 * (0.5 + 0.5 * Math.sin(4 * a + t));
+      c.globalAlpha = 0.14 + 0.13 * (0.5 + 0.5 * Math.sin(4 * a + t));
       c.lineWidth = 0.78;
       c.beginPath();
       const phase = 0.6 * Math.sin(a) - 2 * t,

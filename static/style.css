@@ -513,3 +513,68 @@ h2 {
   font-size: 13px;
   line-height: 1.5;
 }
+
+/* Daybreak. A light wall behind the calendar, a distant horizon under the voice. */
+:root {
+  --bg:#e1edf6; --ink:#10243e; --accent:#174eb8; --muted:#4d627b;
+  --line:#16385b24; --faint:#e1ecff; --shadow:0 14px 40px -18px #203e6440, inset 0 1px #fff;
+}
+body {
+  min-height:100dvh;
+  background: radial-gradient(ellipse at 12% 45%,#fff4df 0%, transparent 49%),
+    radial-gradient(ellipse at 100% 0%,#bedcff,transparent 69%),
+    linear-gradient(157deg,#dceaf5,#f7f9fc 55%,#e1edff);
+}
+header { border-color:#fff9; background:#ffffff62; backdrop-filter:var(--frost); }
+.brand { letter-spacing:-.055em; font-weight:770; }
+.brand svg { filter:drop-shadow(0 3px 4px #21539533); }
+nav { border-radius:32px; padding:4px; background:#42628d13; box-shadow:inset 0 1px 2px #2738600c; }
+nav button, .title button, #prefs, #account { border-radius:40px; }
+nav .active, #refresh {
+  box-shadow:0 2px 7px #05133812,0 0 0 1px #1439530a; background:#fffffff0; color:var(--ink);
+}
+#date { color:var(--muted); font-weight:560; }
+#headline { font-size:clamp(32px,3.4vw,48px); font-weight:700; letter-spacing:-.063em; line-height:1.1; }
+.title { padding-block:23px 20px; align-items:flex-end; }
+.card {
+  border-radius:30px; background:#ffffffa8; border-color:#fffe;
+  backdrop-filter:var(--frost); box-shadow:var(--shadow);
+}
+.stage {
+  border-radius:34px; border:1px solid #ffffffad;
+  background:linear-gradient(175deg,#0b294d 1%,#235a93 23%,#83b6df 44%,#ffe2be 63%,#162843 90%);
+  box-shadow:0 20px 45px -19px #14335770, inset 0 1px #fff9;
+}
+.stage::before {
+  content:"";position:absolute;z-index:-1;inset:0;
+  background:linear-gradient(transparent 31%, #071d3a33 45%, #091e36cf 60%,#071b32 97%);
+}
+#orb { z-index:-2; }
+.tools .status, .tools button, .round, #example button {
+  background:#0a23415c; backdrop-filter:var(--frost);
+  border:1px solid #ffffff45; box-shadow:inset 0 1px 1px #ffffff2a,0 5px 15px #04173312;
+}
+.tools button:hover:not(:disabled),.round:hover:not(:disabled),#example button:hover:not(:disabled) { background:#09203ac4; }
+.speech small,#example,#miclabel { color:#e3effe; }
+#example button { border-radius:22px; }
+#reply { font-size:clamp(24px,2.18vw,34px);line-height:1.15;letter-spacing:-.047em;text-shadow:0 2px 12px #1325364f; }
+#mic { background:#fff; color:#143f84; box-shadow:0 0 0 6px #fff2,0 0 0 7px #ffffff40,0 6px 26px #97ceff50; }
+#mic:hover:not(.hot) { background:#deeeff; }
+#mic.hot {background:#bb3537; color:white}
+#composer {border-radius:26px; box-shadow:0 4px 20px #00152657;}
+#composer button,#composer input {border-radius:24px;}
+#days button { border-radius:17px; background:#2346750a; font-variant-numeric:tabular-nums; }
+#days button.active,#times button.active { background:var(--accent);color:white; box-shadow:0 5px 13px #19539a36,inset 0 1px #fffa; }
+#days .active span {color:#fff;}
+#days button:disabled { text-decoration:none; color:#647385; opacity:1; }
+#times button { background:#ffffffbe; border-color:#1a467323; border-radius:15px; }
+#times button:hover:not(.active) { background:#e2eeff;border-color:#5782ae }
+#next>div {border-color:var(--line)}
+@media(max-width:800px) {
+  .title {padding-block:14px;} .stage,.card {border-radius:24px;}
+  #days button {border-radius:13px;} .layout {gap:16px;}
+}
+@media(max-width:410px) {#reply {font-size:22px} .tools {inset-inline:14px}}
+@media(prefers-reduced-motion:no-preference){
+  #composer:not([hidden]),#times button,#next>div {animation:arrive .3s var(--ease) both}
+}
